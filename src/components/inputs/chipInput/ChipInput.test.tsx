@@ -24,6 +24,18 @@ function cloneOption<T>(option: T): T {
 	return { ...option };
 }
 
+// the options whose label starts with the searched text, none for no text
+function optionsStartingWith(
+	options: NonNullable<ChipInputProps<string>['options']>,
+	text: string | null
+): NonNullable<ChipInputProps<string>['options']> {
+	if (!text) {
+		return [];
+	}
+	const prefix = text.toLowerCase();
+	return options.filter((option) => (option.label ?? '').toLowerCase().startsWith(prefix));
+}
+
 // a parent that builds the options inline: a new array with the same options on every render
 function InlineOptionsParent({
 	options,
@@ -1969,18 +1981,13 @@ describe('ChipInput', () => {
 		describe('with a parent that derives the suggestions from the searched text', () => {
 			// the same text gives the same array, and no suggestions for the emptied input
 			function MemoizedSearchParent(): React.JSX.Element {
-				const [searchedText, setSearchedText] = useState('');
+				const [searchedText, setSearchedText] = useState<string | null>('');
 				const suggestions = useMemo(
-					() =>
-						searchedText === ''
-							? []
-							: options.filter((option) =>
-									(option.label ?? '').toLowerCase().startsWith(searchedText.toLowerCase())
-								),
+					() => optionsStartingWith(options, searchedText),
 					[searchedText]
 				);
 				const onInputType = useCallback<NonNullable<ChipInputProps<string>['onInputType']>>(
-					({ textContent }) => setSearchedText(textContent ?? ''),
+					({ textContent }) => setSearchedText(textContent),
 					[]
 				);
 				return <ChipInput options={suggestions} onInputType={onInputType} separators={[]} />;
@@ -2141,6 +2148,52 @@ describe('ChipInput', () => {
 				expect(onInputType).toHaveBeenLastCalledWith(
 					expect.objectContaining({ key: 'Enter', textContent: '' })
 				);
+			});
+		});
+
+		describe('the keyup of the enter that chose an option', () => {
+			test('does not search the emptied input after enter on the highlighted option', async () => {
+				const onInputType = vi.fn();
+				const { user } = setup(<ChipInput options={options} onInputType={onInputType} />);
+				await typeInInput(user, screen.getByRole('textbox'), 'h');
+				await user.arrowDown();
+				onInputType.mockClear();
+				await user.enter();
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				expect(onInputType).not.toHaveBeenCalled();
+			});
+
+			test('does not search the emptied input after enter on the option focused in the list', async () => {
+				const onInputType = vi.fn();
+				const { user } = setup(<ChipInput options={options} onInputType={onInputType} />);
+				await typeInInput(user, screen.getByRole('textbox'), 'h');
+				act(() => {
+					getOption('Helen').focus();
+				});
+				onInputType.mockClear();
+				await user.enter();
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				expect(screen.getByRole('textbox')).toHaveFocus();
+				expect(onInputType).not.toHaveBeenCalled();
+			});
+
+			test('is not awaited after an option chosen with a click without a pointer: the next enter reaches onInputType', async () => {
+				const onInputType = vi.fn();
+				const { user } = setup(<ChipInput options={options} onInputType={onInputType} />);
+				await typeInInput(user, screen.getByRole('textbox'), 'h');
+				act(() => {
+					getOption('Helen').click();
+				});
+				onInputType.mockClear();
+				await user.enter();
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				expect(onInputType).toHaveBeenCalledWith(expect.objectContaining({ key: 'Enter' }));
 			});
 		});
 

@@ -47,13 +47,6 @@ function isElement(target: EventTarget | null): target is Element {
 	return isNode(target) && 'closest' in target;
 }
 
-// a click made by the keyboard (enter on the highlighted option or on a focused item: element.click()) has no
-// pointer, so its detail is 0; a mouse click counts its presses from 1
-function isKeyboardClick(event: React.SyntheticEvent<HTMLElement> | KeyboardEvent): boolean {
-	const nativeEvent = 'nativeEvent' in event ? event.nativeEvent : event;
-	return !('detail' in nativeEvent) || nativeEvent.detail === 0;
-}
-
 /**
  * Keys that move the caret, the focus or the highlighted option without changing the text: they do not
  * call onInputType, so they do not start a search, unless the user edited the text since the previous keyup
@@ -477,6 +470,9 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 	const [activeOptionId, setActiveOptionId] = useState<string | undefined>(undefined);
 	// the list is mounted only while it is open: this is the one source of truth for "the options are shown"
 	const dropdownListRef = useRef<HTMLDivElement | null>(null);
+	// enter chooses an option by clicking it, synchronously in its keydown (on the highlighted option, or the
+	// dropdown on the item focused in the list): only such a click has a keyup of enter still to come
+	const choosingWithEnterRef = useRef(false);
 	// the arrows reopen only the options closed with escape, not the ones of a search already used
 	const closedByEscapeRef = useRef(false);
 	// an option was just chosen: the keyup of the enter that chose it must not reach onInputType
@@ -730,12 +726,14 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 	);
 
 	const onOptionClick = useCallback(
-		(valueToAdd: unknown, chosenWithKeyboard: boolean) => {
+		(valueToAdd: unknown) => {
 			// a pending call would reach the consumer with the input just emptied (e.g. every option of a
 			// filtering parent) and reopen the list
 			debouncedOnInputType.cancel();
 			// only enter has a keyup still to come: after a click, enter on the empty input reaches onInputType
-			optionChosenRef.current = chosenWithKeyboard;
+			optionChosenRef.current = choosingWithEnterRef.current;
+			// consumed here: the list may unmount (closing) before the keydown bubbles up to the listener that ends it
+			choosingWithEnterRef.current = false;
 			// a list that stays open (keepOpen) must not keep the option highlighted before the choice
 			setActiveOptionId(undefined);
 			if (singleSelection) {
@@ -798,7 +796,7 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 				...o,
 				onClick: (event): void => {
 					o.onClick?.(event);
-					onOptionClick(o.value ? o.value : o.label, isKeyboardClick(event));
+					onOptionClick(o.value ? o.value : o.label);
 				}
 			}));
 		});
@@ -977,6 +975,30 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 		[navigableOptions]
 	);
 
+	// the dropdown clicks the item focused in the list in the bubbling of the keydown of enter on the item: the
+	// list, its ancestor, hears that keydown before (capture) and after (bubble) the click
+	const enterChoiceListeners = useMemo(
+		() => ({
+			start: (event: KeyboardEvent): void => {
+				choosingWithEnterRef.current = event.key === 'Enter';
+			},
+			end: (): void => {
+				choosingWithEnterRef.current = false;
+			}
+		}),
+		[]
+	);
+	const setDropdownListRef = useCallback(
+		(node: HTMLDivElement | null) => {
+			dropdownListRef.current?.removeEventListener('keydown', enterChoiceListeners.start, true);
+			dropdownListRef.current?.removeEventListener('keydown', enterChoiceListeners.end);
+			dropdownListRef.current = node;
+			node?.addEventListener('keydown', enterChoiceListeners.start, true);
+			node?.addEventListener('keydown', enterChoiceListeners.end);
+		},
+		[enterChoiceListeners]
+	);
+
 	const chooseActiveOption = useCallback(() => {
 		// click the item, so that the option is chosen exactly as with the mouse (onClick, keepOpen, close)
 		dropdownListRef.current?.querySelector<HTMLElement>('.zapp-active')?.click();
@@ -1024,7 +1046,12 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 						return;
 					}
 					event.preventDefault();
-					chooseActiveOption();
+					choosingWithEnterRef.current = true;
+					try {
+						chooseActiveOption();
+					} finally {
+						choosingWithEnterRef.current = false;
+					}
 				},
 				keys: [{ key: 'Enter', ...NO_MODIFIERS }],
 				haveToPreventDefault: false
@@ -1099,7 +1126,7 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 				onClose={onClose}
 				disabled={isDropdownDisabled}
 				activeItemId={activeOptionId}
-				dropdownListRef={dropdownListRef}
+				dropdownListRef={setDropdownListRef}
 				maxHeight={dropdownMaxHeight}
 				maxWidth={dropdownMaxWidth}
 			>
