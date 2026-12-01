@@ -6,7 +6,7 @@
 @Library('zextras-library@0.7.3') _
 
 library(
-    identifier: 'jenkins-lib-common@v5.5.5',
+    identifier: 'jenkins-lib-common@v5.6.2',
     retriever: modernSCM([
         $class: 'GitSCMSource',
         remote: 'git@github.com:zextras/jenkins-lib-common.git',
