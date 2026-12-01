@@ -482,7 +482,10 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 	const textEditedRef = useRef(false);
 	// the options compared by their ids: a parent that rebuilds the same options on every render (e.g. an inline map)
 	// must not close the list reopened with the arrows, clear the highlight or show the suggestions hidden after a chip
-	const optionsKey = useMemo(() => options.map((option) => option.id).join('\n'), [options]);
+	const optionsKey = useMemo(
+		() => options.map((option) => `${option.id}\u0000${option.label ?? ''}`).join('\n'),
+		[options]
+	);
 	// the ids of the suggestions hidden when the typed text became a chip: the same options arriving again stay
 	// hidden, new options or the next typed text show them again
 	const hiddenOptionsKeyRef = useRef<string | undefined>(undefined);

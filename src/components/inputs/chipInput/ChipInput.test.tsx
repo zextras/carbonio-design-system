@@ -2160,6 +2160,26 @@ describe('ChipInput', () => {
 			expect(onAdd).toHaveBeenCalledWith('jo');
 		});
 
+		test('new options that reuse the ids of the previous ones drop the highlight', async () => {
+			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
+			const firstResults = [
+				{ id: '0', label: 'Alice', value: 'alice@example.com' },
+				{ id: '1', label: 'Bob', value: 'bob@example.com' }
+			];
+			const secondResults = [
+				{ id: '0', label: 'Carol', value: 'carol@example.com' },
+				{ id: '1', label: 'Dan', value: 'dan@example.com' }
+			];
+			const { user, rerender } = setup(<ChipInput options={firstResults} onAdd={onAdd} />);
+			await typeInInput(user, screen.getByRole('textbox'), 'a');
+			await user.arrowDown();
+			expect(getOption('Alice')).toHaveClass('zapp-active');
+			rerender(<ChipInput options={secondResults} onAdd={onAdd} />);
+			expect(getOption('Carol')).not.toHaveClass('zapp-active');
+			await user.enter();
+			expect(onAdd).not.toHaveBeenCalledWith('carol@example.com');
+		});
+
 		describe('the keyup of the enter that chose an option', () => {
 			test('does not search the emptied input after enter on the highlighted option', async () => {
 				const onInputType = vi.fn();
