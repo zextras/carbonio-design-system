@@ -1121,7 +1121,7 @@ describe('ChipInput', () => {
 			{ id: 'opt2', label: 'Hector', value: 'hector@example.com' },
 			{ id: 'opt3', label: 'Hannah', value: 'hannah@example.com' }
 		];
-		// another search result: options with other ids are new options, the same ones rebuilt by the parent are not
+		// another search result: options with other ids or labels are new options, the same ones rebuilt by the parent are not
 		const otherOption = { id: 'opt4', label: 'Hugo', value: 'hugo@example.com' };
 
 		function getOption(label: string): HTMLElement {
@@ -1829,12 +1829,28 @@ describe('ChipInput', () => {
 			}
 		);
 
-		test('shift+enter does not choose the highlighted option', async () => {
+		test.each(['Shift', 'Alt', 'Meta'])(
+			'%s+enter with a highlighted option adds the typed text, not the option',
+			async (modifier) => {
+				const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
+				const { user } = setup(<ChipInput options={options} onAdd={onAdd} />);
+				await typeInInput(user, screen.getByRole('textbox'), 'jo');
+				await user.arrowDown();
+				await user.keyboard(`{${modifier}>}{Enter}{/${modifier}}`);
+				expect(onAdd).toHaveBeenCalledWith('jo');
+				expect(onAdd).not.toHaveBeenCalledWith('helen@example.com');
+			}
+		);
+
+		test('ctrl+enter with a highlighted option follows a separator on enter that ignores ctrl', async () => {
 			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
-			const { user } = setup(<ChipInput options={options} onAdd={onAdd} />);
-			await typeInInput(user, screen.getByRole('textbox'), 'h');
+			const { user } = setup(
+				<ChipInput options={options} onAdd={onAdd} separators={[{ key: 'Enter' }]} />
+			);
+			await typeInInput(user, screen.getByRole('textbox'), 'jo');
 			await user.arrowDown();
-			await user.keyboard('{Shift>}{Enter}{/Shift}');
+			await user.keyboard('{Control>}{Enter}{/Control}');
+			expect(onAdd).toHaveBeenCalledWith('jo');
 			expect(onAdd).not.toHaveBeenCalledWith('helen@example.com');
 		});
 
@@ -2151,15 +2167,6 @@ describe('ChipInput', () => {
 			});
 		});
 
-		test('shift+enter with a highlighted option adds the typed text', async () => {
-			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
-			const { user } = setup(<ChipInput options={options} onAdd={onAdd} />);
-			await typeInInput(user, screen.getByRole('textbox'), 'jo');
-			await user.arrowDown();
-			await user.keyboard('{Shift>}{Enter}{/Shift}');
-			expect(onAdd).toHaveBeenCalledWith('jo');
-		});
-
 		test('new options that reuse the ids of the previous ones drop the highlight', async () => {
 			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
 			const firstResults = [
@@ -2178,6 +2185,7 @@ describe('ChipInput', () => {
 			expect(getOption('Carol')).not.toHaveClass('zapp-active');
 			await user.enter();
 			expect(onAdd).not.toHaveBeenCalledWith('carol@example.com');
+			expect(onAdd).toHaveBeenCalledWith('a');
 		});
 
 		describe('the keyup of the enter that chose an option', () => {

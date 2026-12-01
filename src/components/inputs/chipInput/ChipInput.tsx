@@ -9,7 +9,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 
 import { css, useTheme } from '@emotion/react';
 import styled from '@emotion/styled';
-import { filter, slice, isEmpty, debounce, noop, trim, uniq } from 'lodash';
+import { filter, slice, isEmpty, isMatch, debounce, noop, trim, uniq } from 'lodash';
 
 import { useCombinedRefs } from '../../../hooks/useCombinedRefs';
 import type { KeyboardPresetKey, KeyboardPresetObj } from '../../../hooks/useKeyboard';
@@ -480,13 +480,14 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 	// the user edited the text since the last keyup (an input event: typing, paste, an IME composition or its
 	// cancel): a navigation key then still searches it. A value set in code by the consumer fires no input event
 	const textEditedRef = useRef(false);
-	// the options compared by their ids: a parent that rebuilds the same options on every render (e.g. an inline map)
-	// must not close the list reopened with the arrows, clear the highlight or show the suggestions hidden after a chip
+	// the options compared by their ids and labels: a parent that rebuilds the same options on every render (e.g. an
+	// inline map) must not close the list reopened with the arrows, clear the highlight or show the suggestions hidden
+	// after a chip. The label tells apart the results of a new search that reuse the ids (e.g. index-based ids)
 	const optionsKey = useMemo(
 		() => options.map((option) => `${option.id}\u0000${option.label ?? ''}`).join('\n'),
 		[options]
 	);
-	// the ids of the suggestions hidden when the typed text became a chip: the same options arriving again stay
+	// the key of the suggestions hidden when the typed text became a chip: the same options arriving again stay
 	// hidden, new options or the next typed text show them again
 	const hiddenOptionsKeyRef = useRef<string | undefined>(undefined);
 
@@ -592,13 +593,8 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 		(event: KeyboardEvent) => {
 			// enter on a highlighted option adds the option, not the typed text (optionsKeyEvents);
 			// tab never takes the highlighted option: the typed text follows the separator or blur rules
-			if (
-				activeOptionId !== undefined &&
-				event.key === 'Enter' &&
-				!event.shiftKey &&
-				!event.altKey &&
-				!event.metaKey
-			) {
+			// only the enter that chooses it: with a modifier, enter follows the separator rules as without a highlight
+			if (activeOptionId !== undefined && isMatch(event, { key: 'Enter', ...NO_MODIFIERS })) {
 				return;
 			}
 			saveTypedText();
