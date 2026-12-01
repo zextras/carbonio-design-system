@@ -1000,6 +1000,32 @@ describe('ChipInput', () => {
 			expect(onOptionsDisplayChangeFn.mock.calls).toEqual([[true], [false], [true], [false]]);
 		});
 
+		it('should report a list opened by a click as shown to a parent that passes an inline callback', async () => {
+			const onReport = vi.fn();
+			function Parent(): React.JSX.Element {
+				const [optionsVisible, setOptionsVisible] = useState(false);
+				return (
+					<>
+						<ChipInput
+							disableOptions={false}
+							options={[{ id: '0', label: 'Helen' }]}
+							onOptionsDisplayChange={(isVisible): void => {
+								onReport(isVisible);
+								setOptionsVisible(isVisible);
+							}}
+						/>
+						<span>{optionsVisible ? 'options shown' : 'options hidden'}</span>
+					</>
+				);
+			}
+			const { user } = setup(<Parent />);
+			await user.click(screen.getByRole('textbox'));
+			expect(await screen.findByText('Helen')).toBeVisible();
+			await waitFor(() => expect(onReport).toHaveBeenCalledWith(true));
+			expect(onReport).toHaveBeenCalledTimes(1);
+			expect(screen.getByText('options shown')).toBeVisible();
+		});
+
 		it('should call onOptionsDisplayChange when options change if disableOptions is true', async () => {
 			const onOptionsDisplayChangeFn = vi.fn();
 			const { rerender } = setup(

@@ -828,12 +828,19 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 
 	const previousIsInputDisabled = usePrevious<boolean>(isInputDisabled);
 
+	// a new callback (e.g. an inline one) must not report again: showDropdown may have reported a list opened by a
+	// click while forceShowDropdown is still false
+	const onOptionsDisplayChangeRef = useRef(onOptionsDisplayChange);
 	useEffect(() => {
-		if (onOptionsDisplayChange && forceShowDropdown !== dropdownVisibilityRef.current) {
+		onOptionsDisplayChangeRef.current = onOptionsDisplayChange;
+	}, [onOptionsDisplayChange]);
+
+	useEffect(() => {
+		if (onOptionsDisplayChangeRef.current && forceShowDropdown !== dropdownVisibilityRef.current) {
 			dropdownVisibilityRef.current = forceShowDropdown;
-			onOptionsDisplayChange(dropdownVisibilityRef.current);
+			onOptionsDisplayChangeRef.current(forceShowDropdown);
 		}
-	}, [forceShowDropdown, onOptionsDisplayChange]);
+	}, [forceShowDropdown]);
 
 	useEffect(() => {
 		if (isInputDisabled && !previousIsInputDisabled) {
