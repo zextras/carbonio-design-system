@@ -1966,6 +1966,58 @@ describe('ChipInput', () => {
 			});
 		});
 
+		describe('with a parent that derives the suggestions from the searched text', () => {
+			// the same text gives the same array, and no suggestions for the emptied input
+			function MemoizedSearchParent(): React.JSX.Element {
+				const [searchedText, setSearchedText] = useState('');
+				const suggestions = useMemo(
+					() =>
+						searchedText === ''
+							? []
+							: options.filter((option) =>
+									(option.label ?? '').toLowerCase().startsWith(searchedText.toLowerCase())
+								),
+					[searchedText]
+				);
+				const onInputType = useCallback<NonNullable<ChipInputProps<string>['onInputType']>>(
+					({ textContent }) => setSearchedText(textContent ?? ''),
+					[]
+				);
+				return <ChipInput options={suggestions} onInputType={onInputType} separators={[]} />;
+			}
+
+			test('after a suggestion chosen with enter, the same text typed again shows its suggestions', async () => {
+				const { user } = setup(<MemoizedSearchParent />);
+				const input = screen.getByRole('textbox');
+				await typeInInput(user, input, 'he');
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				await user.arrowDown();
+				await user.enter();
+				await typeInInput(user, input, 'he');
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				expect(screen.getByText('Hector')).toBeVisible();
+			});
+
+			test('after a suggestion chosen with a click, the same text typed again shows its suggestions', async () => {
+				const { user } = setup(<MemoizedSearchParent />);
+				const input = screen.getByRole('textbox');
+				await typeInInput(user, input, 'he');
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				await user.click(getOption('Helen'));
+				await typeInInput(user, input, 'he');
+				await act(async () => {
+					await vi.advanceTimersByTimeAsync(500);
+				});
+				expect(screen.getByText('Hector')).toBeVisible();
+			});
+		});
+
 		test('with confirmChipOnBlurWithOptions, after a click on an option that keeps the list open, enter does not add the option highlighted before', async () => {
 			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
 			const { user } = setup(

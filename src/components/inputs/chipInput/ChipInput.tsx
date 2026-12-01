@@ -744,8 +744,22 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 				saveValue(valueToAdd);
 			}
 			setFocus();
+			// as for typed text that becomes a chip: the same search typed again gives the same options, which must
+			// show again. Without onInputType the options do not follow the text, and must not be hidden
+			if (disableOptions && onInputType) {
+				hiddenOptionsKeyRef.current = optionsKey;
+			}
 		},
-		[debouncedOnInputType, saveValue, setFocus, singleSelection, replaceValue]
+		[
+			debouncedOnInputType,
+			disableOptions,
+			onInputType,
+			optionsKey,
+			saveValue,
+			setFocus,
+			singleSelection,
+			replaceValue
+		]
 	);
 
 	const showDropdown = useCallback(
