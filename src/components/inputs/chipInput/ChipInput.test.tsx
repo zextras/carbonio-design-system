@@ -2151,6 +2151,15 @@ describe('ChipInput', () => {
 			});
 		});
 
+		test('shift+enter with a highlighted option adds the typed text', async () => {
+			const onAdd = vi.fn((value: unknown) => ({ label: `chip of ${String(value)}` }));
+			const { user } = setup(<ChipInput options={options} onAdd={onAdd} />);
+			await typeInInput(user, screen.getByRole('textbox'), 'jo');
+			await user.arrowDown();
+			await user.keyboard('{Shift>}{Enter}{/Shift}');
+			expect(onAdd).toHaveBeenCalledWith('jo');
+		});
+
 		describe('the keyup of the enter that chose an option', () => {
 			test('does not search the emptied input after enter on the highlighted option', async () => {
 				const onInputType = vi.fn();

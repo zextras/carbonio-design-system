@@ -589,7 +589,13 @@ const ChipInputComponent = React.forwardRef(function ChipInputFn<TValue = unknow
 		(event: KeyboardEvent) => {
 			// enter on a highlighted option adds the option, not the typed text (optionsKeyEvents);
 			// tab never takes the highlighted option: the typed text follows the separator or blur rules
-			if (activeOptionId !== undefined && event.key === 'Enter') {
+			if (
+				activeOptionId !== undefined &&
+				event.key === 'Enter' &&
+				!event.shiftKey &&
+				!event.altKey &&
+				!event.metaKey
+			) {
 				return;
 			}
 			saveTypedText();
