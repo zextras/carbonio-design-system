@@ -15,7 +15,7 @@
 	],
 	"packageManager": "pnpm@10.32.1",
 	"engines": {
-		"node": "^22",
+		"node": "24",
 		"pnpm": ">=10"
 	},
 	"scripts": {
@@ -94,7 +94,7 @@
 		"@types/babel__template": "7.4.4",
 		"@types/jest-image-snapshot": "6.4.2",
 		"@types/lodash": "4.17.28",
-		"@types/node": "22.20.7",
+		"@types/node": "24.19.4",
 		"@types/react": "18.3.32",
 		"@types/react-dom": "18.3.7",
 		"@vitejs/plugin-react": "5.2.0",
