@@ -1,0 +1,19 @@
+import { Meta, ArgTypes, Canvas, Title, Subtitle } from '@storybook/addon-docs/blocks';
+import * as ModalComponentsStories from './ModalComponents.stories';
+import ModalComponentsExample from './ModalComponents.stories.example?raw';
+
+<Meta of={ModalComponentsStories} />
+
+<Title />
+
+<Subtitle>
+	ModalHeader, ModalBody and ModalFooter are the building blocks of the standard
+	[Modal](?path=/docs/components-feedback-modal--docs).
+</Subtitle>
+
+Use them inside a [CustomModal](?path=/docs/components-feedback-custommodal--docs) to compose a custom modal
+that keeps the same style as the standard one.
+
+<Canvas of={ModalComponentsStories.Composition} source={{ code: ModalComponentsExample }} />
+
+<ArgTypes />
