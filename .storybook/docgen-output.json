@@ -854,7 +854,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -893,7 +911,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -1183,14 +1219,287 @@
                         }
                       },
                       {
-                        "name": "unknown"
+                        "name": "union",
+                        "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                        "elements": [
+                          {
+                            "name": "signature",
+                            "type": "object",
+                            "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                            "signature": {
+                              "properties": [
+                                {
+                                  "key": "size",
+                                  "value": {
+                                    "name": "union",
+                                    "raw": "'medium' | 'large' | 'extralarge'",
+                                    "elements": [
+                                      {
+                                        "name": "literal",
+                                        "value": "'medium'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'large'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'extralarge'"
+                                      }
+                                    ],
+                                    "required": false
+                                  },
+                                  "description": "Size variant of the button"
+                                },
+                                {
+                                  "key": "secondaryAction",
+                                  "value": {
+                                    "name": "ButtonSecondaryAction",
+                                    "required": false
+                                  },
+                                  "description": "Secondary action object (available only for medium and large buttons)"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "signature",
+                            "type": "object",
+                            "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                            "signature": {
+                              "properties": [
+                                {
+                                  "key": "size",
+                                  "value": {
+                                    "name": "union",
+                                    "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                    "elements": [
+                                      {
+                                        "name": "literal",
+                                        "value": "'extrasmall'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'small'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'medium'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'large'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'extralarge'"
+                                      }
+                                    ],
+                                    "required": false
+                                  },
+                                  "description": "Size variant of the button"
+                                },
+                                {
+                                  "key": "secondaryAction",
+                                  "value": {
+                                    "name": "never",
+                                    "required": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
                       },
                       {
                         "name": "union",
                         "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                         "elements": [
                           {
-                            "name": "unknown"
+                            "name": "intersection",
+                            "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                            "elements": [
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "type",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'default' | 'outlined'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'default'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'outlined'"
+                                          }
+                                        ],
+                                        "required": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "union",
+                                "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "color",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Main color"
+                                        },
+                                        {
+                                          "key": "backgroundColor",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        },
+                                        {
+                                          "key": "labelColor",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "color",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        },
+                                        {
+                                          "key": "backgroundColor",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                        },
+                                        {
+                                          "key": "labelColor",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           },
                           {
                             "name": "signature",
@@ -1217,7 +1526,25 @@
                                         "raw": "Theme['palette']"
                                       },
                                       {
-                                        "name": "unknown"
+                                        "name": "intersection",
+                                        "raw": "TBase & Record<never, never>",
+                                        "elements": [
+                                          {
+                                            "name": "string"
+                                          },
+                                          {
+                                            "name": "Record",
+                                            "elements": [
+                                              {
+                                                "name": "never"
+                                              },
+                                              {
+                                                "name": "never"
+                                              }
+                                            ],
+                                            "raw": "Record<never, never>"
+                                          }
+                                        ]
                                       }
                                     ],
                                     "required": false
@@ -1446,14 +1773,287 @@
                             }
                           },
                           {
-                            "name": "unknown"
+                            "name": "union",
+                            "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                            "elements": [
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "ButtonSecondaryAction",
+                                        "required": false
+                                      },
+                                      "description": "Secondary action object (available only for medium and large buttons)"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'extrasmall'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'small'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "never",
+                                        "required": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           },
                           {
                             "name": "union",
                             "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                             "elements": [
                               {
-                                "name": "unknown"
+                                "name": "intersection",
+                                "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "type",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "'default' | 'outlined'",
+                                            "elements": [
+                                              {
+                                                "name": "literal",
+                                                "value": "'default'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'outlined'"
+                                              }
+                                            ],
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "union",
+                                    "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                    "elements": [
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Main color"
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
                               },
                               {
                                 "name": "signature",
@@ -1480,7 +2080,25 @@
                                             "raw": "Theme['palette']"
                                           },
                                           {
-                                            "name": "unknown"
+                                            "name": "intersection",
+                                            "raw": "TBase & Record<never, never>",
+                                            "elements": [
+                                              {
+                                                "name": "string"
+                                              },
+                                              {
+                                                "name": "Record",
+                                                "elements": [
+                                                  {
+                                                    "name": "never"
+                                                  },
+                                                  {
+                                                    "name": "never"
+                                                  }
+                                                ],
+                                                "raw": "Record<never, never>"
+                                              }
+                                            ]
                                           }
                                         ],
                                         "required": false
@@ -1742,14 +2360,287 @@
                         }
                       },
                       {
-                        "name": "unknown"
+                        "name": "union",
+                        "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                        "elements": [
+                          {
+                            "name": "signature",
+                            "type": "object",
+                            "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                            "signature": {
+                              "properties": [
+                                {
+                                  "key": "size",
+                                  "value": {
+                                    "name": "union",
+                                    "raw": "'medium' | 'large' | 'extralarge'",
+                                    "elements": [
+                                      {
+                                        "name": "literal",
+                                        "value": "'medium'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'large'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'extralarge'"
+                                      }
+                                    ],
+                                    "required": false
+                                  },
+                                  "description": "Size variant of the button"
+                                },
+                                {
+                                  "key": "secondaryAction",
+                                  "value": {
+                                    "name": "ButtonSecondaryAction",
+                                    "required": false
+                                  },
+                                  "description": "Secondary action object (available only for medium and large buttons)"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "signature",
+                            "type": "object",
+                            "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                            "signature": {
+                              "properties": [
+                                {
+                                  "key": "size",
+                                  "value": {
+                                    "name": "union",
+                                    "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                    "elements": [
+                                      {
+                                        "name": "literal",
+                                        "value": "'extrasmall'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'small'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'medium'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'large'"
+                                      },
+                                      {
+                                        "name": "literal",
+                                        "value": "'extralarge'"
+                                      }
+                                    ],
+                                    "required": false
+                                  },
+                                  "description": "Size variant of the button"
+                                },
+                                {
+                                  "key": "secondaryAction",
+                                  "value": {
+                                    "name": "never",
+                                    "required": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
                       },
                       {
                         "name": "union",
                         "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                         "elements": [
                           {
-                            "name": "unknown"
+                            "name": "intersection",
+                            "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                            "elements": [
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "type",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'default' | 'outlined'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'default'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'outlined'"
+                                          }
+                                        ],
+                                        "required": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "union",
+                                "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "color",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Main color"
+                                        },
+                                        {
+                                          "key": "backgroundColor",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        },
+                                        {
+                                          "key": "labelColor",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "color",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        },
+                                        {
+                                          "key": "backgroundColor",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                        },
+                                        {
+                                          "key": "labelColor",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "TSub | (TBase & Record<never, never>)",
+                                            "elements": [
+                                              {
+                                                "name": "Theme['palette']",
+                                                "raw": "Theme['palette']"
+                                              },
+                                              {
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           },
                           {
                             "name": "signature",
@@ -1776,7 +2667,25 @@
                                         "raw": "Theme['palette']"
                                       },
                                       {
-                                        "name": "unknown"
+                                        "name": "intersection",
+                                        "raw": "TBase & Record<never, never>",
+                                        "elements": [
+                                          {
+                                            "name": "string"
+                                          },
+                                          {
+                                            "name": "Record",
+                                            "elements": [
+                                              {
+                                                "name": "never"
+                                              },
+                                              {
+                                                "name": "never"
+                                              }
+                                            ],
+                                            "raw": "Record<never, never>"
+                                          }
+                                        ]
                                       }
                                     ],
                                     "required": false
@@ -2005,14 +2914,287 @@
                             }
                           },
                           {
-                            "name": "unknown"
+                            "name": "union",
+                            "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                            "elements": [
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "ButtonSecondaryAction",
+                                        "required": false
+                                      },
+                                      "description": "Secondary action object (available only for medium and large buttons)"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'extrasmall'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'small'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "never",
+                                        "required": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           },
                           {
                             "name": "union",
                             "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                             "elements": [
                               {
-                                "name": "unknown"
+                                "name": "intersection",
+                                "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "type",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "'default' | 'outlined'",
+                                            "elements": [
+                                              {
+                                                "name": "literal",
+                                                "value": "'default'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'outlined'"
+                                              }
+                                            ],
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "union",
+                                    "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                    "elements": [
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Main color"
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
                               },
                               {
                                 "name": "signature",
@@ -2039,7 +3221,25 @@
                                             "raw": "Theme['palette']"
                                           },
                                           {
-                                            "name": "unknown"
+                                            "name": "intersection",
+                                            "raw": "TBase & Record<never, never>",
+                                            "elements": [
+                                              {
+                                                "name": "string"
+                                              },
+                                              {
+                                                "name": "Record",
+                                                "elements": [
+                                                  {
+                                                    "name": "never"
+                                                  },
+                                                  {
+                                                    "name": "never"
+                                                  }
+                                                ],
+                                                "raw": "Record<never, never>"
+                                              }
+                                            ]
                                           }
                                         ],
                                         "required": false
@@ -3477,7 +4677,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -3650,7 +4868,63 @@
                     }
                   },
                   {
-                    "name": "unknown"
+                    "name": "union",
+                    "raw": "| {\n\t\t/** Chip action type */\n\t\ttype: 'button';\n\t\t/** Chip action click callback (button type only). NB: onClick event IS propagated. It's up to the dev to eventually stop the propagation */\n\t\tonClick: ButtonProps['onClick'];\n\t\t/** Chip action background (button type only) */\n\t\tbackground?: keyof Theme['palette'];\n  }\n| {\n\t\t/** Chip action type */\n\t\ttype: 'icon';\n  }",
+                    "elements": [
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\n/** Chip action type */\ntype: 'button';\n/** Chip action click callback (button type only). NB: onClick event IS propagated. It's up to the dev to eventually stop the propagation */\nonClick: ButtonProps['onClick'];\n/** Chip action background (button type only) */\nbackground?: keyof Theme['palette'];\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "type",
+                              "value": {
+                                "name": "literal",
+                                "value": "'button'",
+                                "required": true
+                              },
+                              "description": "Chip action type"
+                            },
+                            {
+                              "key": "onClick",
+                              "value": {
+                                "name": "intersection['onClick']",
+                                "raw": "ButtonProps['onClick']",
+                                "required": true
+                              },
+                              "description": "Chip action click callback (button type only). NB: onClick event IS propagated. It's up to the dev to eventually stop the propagation"
+                            },
+                            {
+                              "key": "background",
+                              "value": {
+                                "name": "unknown",
+                                "required": false
+                              },
+                              "description": "Chip action background (button type only)"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\n/** Chip action type */\ntype: 'icon';\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "type",
+                              "value": {
+                                "name": "literal",
+                                "value": "'icon'",
+                                "required": true
+                              },
+                              "description": "Chip action type"
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   }
                 ]
               }
@@ -4544,7 +5818,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -5119,14 +6411,287 @@
                             }
                           },
                           {
-                            "name": "unknown"
+                            "name": "union",
+                            "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                            "elements": [
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "ButtonSecondaryAction",
+                                        "required": false
+                                      },
+                                      "description": "Secondary action object (available only for medium and large buttons)"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "signature",
+                                "type": "object",
+                                "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                                "signature": {
+                                  "properties": [
+                                    {
+                                      "key": "size",
+                                      "value": {
+                                        "name": "union",
+                                        "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                        "elements": [
+                                          {
+                                            "name": "literal",
+                                            "value": "'extrasmall'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'small'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'medium'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'large'"
+                                          },
+                                          {
+                                            "name": "literal",
+                                            "value": "'extralarge'"
+                                          }
+                                        ],
+                                        "required": false
+                                      },
+                                      "description": "Size variant of the button"
+                                    },
+                                    {
+                                      "key": "secondaryAction",
+                                      "value": {
+                                        "name": "never",
+                                        "required": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           },
                           {
                             "name": "union",
                             "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                             "elements": [
                               {
-                                "name": "unknown"
+                                "name": "intersection",
+                                "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "type",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "'default' | 'outlined'",
+                                            "elements": [
+                                              {
+                                                "name": "literal",
+                                                "value": "'default'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'outlined'"
+                                              }
+                                            ],
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "union",
+                                    "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                    "elements": [
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Main color"
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "color",
+                                              "value": {
+                                                "name": "never",
+                                                "required": false
+                                              }
+                                            },
+                                            {
+                                              "key": "backgroundColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            },
+                                            {
+                                              "key": "labelColor",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "TSub | (TBase & Record<never, never>)",
+                                                "elements": [
+                                                  {
+                                                    "name": "Theme['palette']",
+                                                    "raw": "Theme['palette']"
+                                                  },
+                                                  {
+                                                    "name": "intersection",
+                                                    "raw": "TBase & Record<never, never>",
+                                                    "elements": [
+                                                      {
+                                                        "name": "string"
+                                                      },
+                                                      {
+                                                        "name": "Record",
+                                                        "elements": [
+                                                          {
+                                                            "name": "never"
+                                                          },
+                                                          {
+                                                            "name": "never"
+                                                          }
+                                                        ],
+                                                        "raw": "Record<never, never>"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                "required": false
+                                              },
+                                              "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
                               },
                               {
                                 "name": "signature",
@@ -5153,7 +6718,25 @@
                                             "raw": "Theme['palette']"
                                           },
                                           {
-                                            "name": "unknown"
+                                            "name": "intersection",
+                                            "raw": "TBase & Record<never, never>",
+                                            "elements": [
+                                              {
+                                                "name": "string"
+                                              },
+                                              {
+                                                "name": "Record",
+                                                "elements": [
+                                                  {
+                                                    "name": "never"
+                                                  },
+                                                  {
+                                                    "name": "never"
+                                                  }
+                                                ],
+                                                "raw": "Record<never, never>"
+                                              }
+                                            ]
                                           }
                                         ],
                                         "required": false
@@ -5382,14 +6965,287 @@
                                 }
                               },
                               {
-                                "name": "unknown"
+                                "name": "union",
+                                "raw": "| {\n\t\t/** Size variant of the button */\n\t\tsize?: 'medium' | 'large' | 'extralarge';\n\t\t/** Secondary action object (available only for medium and large buttons) */\n\t\tsecondaryAction?: ButtonSecondaryAction;\n  }\n| {\n\t\t/** Size variant of the button */\n\t\tsize?: ButtonSize;\n\t\tsecondaryAction?: never;\n  }",
+                                "elements": [
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\n/** Size variant of the button */\nsize?: 'medium' | 'large' | 'extralarge';\n/** Secondary action object (available only for medium and large buttons) */\nsecondaryAction?: ButtonSecondaryAction;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "size",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "'medium' | 'large' | 'extralarge'",
+                                            "elements": [
+                                              {
+                                                "name": "literal",
+                                                "value": "'medium'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'large'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'extralarge'"
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Size variant of the button"
+                                        },
+                                        {
+                                          "key": "secondaryAction",
+                                          "value": {
+                                            "name": "ButtonSecondaryAction",
+                                            "required": false
+                                          },
+                                          "description": "Secondary action object (available only for medium and large buttons)"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "signature",
+                                    "type": "object",
+                                    "raw": "{\n/** Size variant of the button */\nsize?: ButtonSize;\nsecondaryAction?: never;\n}",
+                                    "signature": {
+                                      "properties": [
+                                        {
+                                          "key": "size",
+                                          "value": {
+                                            "name": "union",
+                                            "raw": "'extrasmall' | 'small' | 'medium' | 'large' | 'extralarge'",
+                                            "elements": [
+                                              {
+                                                "name": "literal",
+                                                "value": "'extrasmall'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'small'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'medium'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'large'"
+                                              },
+                                              {
+                                                "name": "literal",
+                                                "value": "'extralarge'"
+                                              }
+                                            ],
+                                            "required": false
+                                          },
+                                          "description": "Size variant of the button"
+                                        },
+                                        {
+                                          "key": "secondaryAction",
+                                          "value": {
+                                            "name": "never",
+                                            "required": false
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
                               },
                               {
                                 "name": "union",
                                 "raw": "| ({\n\t\ttype?: 'default' | 'outlined';\n  } & (\n\t\t| {\n\t\t\t\t/** Main color */\n\t\t\t\tcolor?: AnyColor;\n\t\t\t\tbackgroundColor?: never;\n\t\t\t\tlabelColor?: never;\n\t\t  }\n\t\t| {\n\t\t\t\tcolor?: never;\n\t\t\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tbackgroundColor?: AnyColor;\n\t\t\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\t\t\tlabelColor?: AnyColor;\n\t\t  }\n  ))\n| {\n\t\ttype: 'ghost';\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }",
                                 "elements": [
                                   {
-                                    "name": "unknown"
+                                    "name": "intersection",
+                                    "raw": "{\ntype?: 'default' | 'outlined';\n} & (\n| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }\n)",
+                                    "elements": [
+                                      {
+                                        "name": "signature",
+                                        "type": "object",
+                                        "raw": "{\ntype?: 'default' | 'outlined';\n}",
+                                        "signature": {
+                                          "properties": [
+                                            {
+                                              "key": "type",
+                                              "value": {
+                                                "name": "union",
+                                                "raw": "'default' | 'outlined'",
+                                                "elements": [
+                                                  {
+                                                    "name": "literal",
+                                                    "value": "'default'"
+                                                  },
+                                                  {
+                                                    "name": "literal",
+                                                    "value": "'outlined'"
+                                                  }
+                                                ],
+                                                "required": false
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "name": "union",
+                                        "raw": "| {\n\t\t/** Main color */\n\t\tcolor?: AnyColor;\n\t\tbackgroundColor?: never;\n\t\tlabelColor?: never;\n  }\n| {\n\t\tcolor?: never;\n\t\t/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tbackgroundColor?: AnyColor;\n\t\t/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\n\t\tlabelColor?: AnyColor;\n  }",
+                                        "elements": [
+                                          {
+                                            "name": "signature",
+                                            "type": "object",
+                                            "raw": "{\n/** Main color */\ncolor?: AnyColor;\nbackgroundColor?: never;\nlabelColor?: never;\n}",
+                                            "signature": {
+                                              "properties": [
+                                                {
+                                                  "key": "color",
+                                                  "value": {
+                                                    "name": "union",
+                                                    "raw": "TSub | (TBase & Record<never, never>)",
+                                                    "elements": [
+                                                      {
+                                                        "name": "Theme['palette']",
+                                                        "raw": "Theme['palette']"
+                                                      },
+                                                      {
+                                                        "name": "intersection",
+                                                        "raw": "TBase & Record<never, never>",
+                                                        "elements": [
+                                                          {
+                                                            "name": "string"
+                                                          },
+                                                          {
+                                                            "name": "Record",
+                                                            "elements": [
+                                                              {
+                                                                "name": "never"
+                                                              },
+                                                              {
+                                                                "name": "never"
+                                                              }
+                                                            ],
+                                                            "raw": "Record<never, never>"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ],
+                                                    "required": false
+                                                  },
+                                                  "description": "Main color"
+                                                },
+                                                {
+                                                  "key": "backgroundColor",
+                                                  "value": {
+                                                    "name": "never",
+                                                    "required": false
+                                                  }
+                                                },
+                                                {
+                                                  "key": "labelColor",
+                                                  "value": {
+                                                    "name": "never",
+                                                    "required": false
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "name": "signature",
+                                            "type": "object",
+                                            "raw": "{\ncolor?: never;\n/** Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nbackgroundColor?: AnyColor;\n/** Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity) */\nlabelColor?: AnyColor;\n}",
+                                            "signature": {
+                                              "properties": [
+                                                {
+                                                  "key": "color",
+                                                  "value": {
+                                                    "name": "never",
+                                                    "required": false
+                                                  }
+                                                },
+                                                {
+                                                  "key": "backgroundColor",
+                                                  "value": {
+                                                    "name": "union",
+                                                    "raw": "TSub | (TBase & Record<never, never>)",
+                                                    "elements": [
+                                                      {
+                                                        "name": "Theme['palette']",
+                                                        "raw": "Theme['palette']"
+                                                      },
+                                                      {
+                                                        "name": "intersection",
+                                                        "raw": "TBase & Record<never, never>",
+                                                        "elements": [
+                                                          {
+                                                            "name": "string"
+                                                          },
+                                                          {
+                                                            "name": "Record",
+                                                            "elements": [
+                                                              {
+                                                                "name": "never"
+                                                              },
+                                                              {
+                                                                "name": "never"
+                                                              }
+                                                            ],
+                                                            "raw": "Record<never, never>"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ],
+                                                    "required": false
+                                                  },
+                                                  "description": "Background color of the button (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                                },
+                                                {
+                                                  "key": "labelColor",
+                                                  "value": {
+                                                    "name": "union",
+                                                    "raw": "TSub | (TBase & Record<never, never>)",
+                                                    "elements": [
+                                                      {
+                                                        "name": "Theme['palette']",
+                                                        "raw": "Theme['palette']"
+                                                      },
+                                                      {
+                                                        "name": "intersection",
+                                                        "raw": "TBase & Record<never, never>",
+                                                        "elements": [
+                                                          {
+                                                            "name": "string"
+                                                          },
+                                                          {
+                                                            "name": "Record",
+                                                            "elements": [
+                                                              {
+                                                                "name": "never"
+                                                              },
+                                                              {
+                                                                "name": "never"
+                                                              }
+                                                            ],
+                                                            "raw": "Record<never, never>"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ],
+                                                    "required": false
+                                                  },
+                                                  "description": "Specific color of the content (only for 'default' and 'outlined' types, to use instead of color for more specificity)"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   },
                                   {
                                     "name": "signature",
@@ -5416,7 +7272,25 @@
                                                 "raw": "Theme['palette']"
                                               },
                                               {
-                                                "name": "unknown"
+                                                "name": "intersection",
+                                                "raw": "TBase & Record<never, never>",
+                                                "elements": [
+                                                  {
+                                                    "name": "string"
+                                                  },
+                                                  {
+                                                    "name": "Record",
+                                                    "elements": [
+                                                      {
+                                                        "name": "never"
+                                                      },
+                                                      {
+                                                        "name": "never"
+                                                      }
+                                                    ],
+                                                    "raw": "Record<never, never>"
+                                                  }
+                                                ]
                                               }
                                             ],
                                             "required": false
@@ -5671,7 +7545,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -5973,7 +7865,25 @@
                     ]
                   },
                   {
-                    "name": "unknown"
+                    "name": "intersection",
+                    "raw": "TBase & Record<never, never>",
+                    "elements": [
+                      {
+                        "name": "string"
+                      },
+                      {
+                        "name": "Record",
+                        "elements": [
+                          {
+                            "name": "never"
+                          },
+                          {
+                            "name": "never"
+                          }
+                        ],
+                        "raw": "Record<never, never>"
+                      }
+                    ]
                   }
                 ]
               },
@@ -6338,7 +8248,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -6970,7 +8898,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -7350,7 +9296,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -7401,7 +9365,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -7422,7 +9404,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -7801,7 +9801,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -7822,7 +9840,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8077,7 +10113,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8211,7 +10265,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8420,7 +10492,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8437,7 +10527,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8454,7 +10562,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -8610,7 +10736,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -9274,7 +11418,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -9291,7 +11453,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -9459,7 +11639,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -9613,7 +11811,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -9630,7 +11846,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -10232,7 +12466,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -12475,7 +14727,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -12700,7 +14970,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -12717,7 +15005,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -12819,7 +15125,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -12873,7 +15197,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13059,7 +15401,125 @@
                     }
                   },
                   {
-                    "name": "unknown"
+                    "name": "union",
+                    "raw": "| {\n\t\titems?: never;\n\t\tonChange?: never;\n  }\n| {\n\t\t/** Items for the Select component of the header */\n\t\titems: NonEmptyArray<SelectProps['items'][number]>;\n\t\t/** De/Select all rows callback */\n\t\tonChange: MultipleSelectionOnChange;\n  }",
+                    "elements": [
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\nitems?: never;\nonChange?: never;\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "items",
+                              "value": {
+                                "name": "never",
+                                "required": false
+                              }
+                            },
+                            {
+                              "key": "onChange",
+                              "value": {
+                                "name": "never",
+                                "required": false
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\n/** Items for the Select component of the header */\nitems: NonEmptyArray<SelectProps['items'][number]>;\n/** De/Select all rows callback */\nonChange: MultipleSelectionOnChange;\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "items",
+                              "value": {
+                                "name": "tuple",
+                                "raw": "[T, ...T[]]",
+                                "elements": [
+                                  {
+                                    "name": "intersection['items'][number]",
+                                    "raw": "SelectProps['items'][number]"
+                                  },
+                                  {
+                                    "name": "unknown"
+                                  }
+                                ],
+                                "required": true
+                              },
+                              "description": "Items for the Select component of the header"
+                            },
+                            {
+                              "key": "onChange",
+                              "value": {
+                                "name": "signature",
+                                "type": "function",
+                                "raw": "(value: Array<SelectItem<T>>) => void",
+                                "signature": {
+                                  "arguments": [
+                                    {
+                                      "type": {
+                                        "name": "Array",
+                                        "elements": [
+                                          {
+                                            "name": "signature",
+                                            "type": "object",
+                                            "raw": "{\n\tlabel: string;\n\tvalue: T;\n\tdisabled?: boolean;\n\tcustomComponent?: React.ReactElement;\n}",
+                                            "signature": {
+                                              "properties": [
+                                                {
+                                                  "key": "label",
+                                                  "value": {
+                                                    "name": "string",
+                                                    "required": true
+                                                  }
+                                                },
+                                                {
+                                                  "key": "value",
+                                                  "value": {
+                                                    "name": "T",
+                                                    "required": true
+                                                  }
+                                                },
+                                                {
+                                                  "key": "disabled",
+                                                  "value": {
+                                                    "name": "boolean",
+                                                    "required": false
+                                                  }
+                                                },
+                                                {
+                                                  "key": "customComponent",
+                                                  "value": {
+                                                    "name": "ReactReactElement",
+                                                    "raw": "React.ReactElement",
+                                                    "required": false
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "required": true
+                                          }
+                                        ],
+                                        "raw": "Array<SelectItem<T>>"
+                                      },
+                                      "name": "value"
+                                    }
+                                  ],
+                                  "return": {
+                                    "name": "void"
+                                  }
+                                },
+                                "required": true
+                              },
+                              "description": "De/Select all rows callback"
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   }
                 ]
               }
@@ -13366,7 +15826,125 @@
                     }
                   },
                   {
-                    "name": "unknown"
+                    "name": "union",
+                    "raw": "| {\n\t\titems?: never;\n\t\tonChange?: never;\n  }\n| {\n\t\t/** Items for the Select component of the header */\n\t\titems: NonEmptyArray<SelectProps['items'][number]>;\n\t\t/** De/Select all rows callback */\n\t\tonChange: MultipleSelectionOnChange;\n  }",
+                    "elements": [
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\nitems?: never;\nonChange?: never;\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "items",
+                              "value": {
+                                "name": "never",
+                                "required": false
+                              }
+                            },
+                            {
+                              "key": "onChange",
+                              "value": {
+                                "name": "never",
+                                "required": false
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "signature",
+                        "type": "object",
+                        "raw": "{\n/** Items for the Select component of the header */\nitems: NonEmptyArray<SelectProps['items'][number]>;\n/** De/Select all rows callback */\nonChange: MultipleSelectionOnChange;\n}",
+                        "signature": {
+                          "properties": [
+                            {
+                              "key": "items",
+                              "value": {
+                                "name": "tuple",
+                                "raw": "[T, ...T[]]",
+                                "elements": [
+                                  {
+                                    "name": "intersection['items'][number]",
+                                    "raw": "SelectProps['items'][number]"
+                                  },
+                                  {
+                                    "name": "unknown"
+                                  }
+                                ],
+                                "required": true
+                              },
+                              "description": "Items for the Select component of the header"
+                            },
+                            {
+                              "key": "onChange",
+                              "value": {
+                                "name": "signature",
+                                "type": "function",
+                                "raw": "(value: Array<SelectItem<T>>) => void",
+                                "signature": {
+                                  "arguments": [
+                                    {
+                                      "type": {
+                                        "name": "Array",
+                                        "elements": [
+                                          {
+                                            "name": "signature",
+                                            "type": "object",
+                                            "raw": "{\n\tlabel: string;\n\tvalue: T;\n\tdisabled?: boolean;\n\tcustomComponent?: React.ReactElement;\n}",
+                                            "signature": {
+                                              "properties": [
+                                                {
+                                                  "key": "label",
+                                                  "value": {
+                                                    "name": "string",
+                                                    "required": true
+                                                  }
+                                                },
+                                                {
+                                                  "key": "value",
+                                                  "value": {
+                                                    "name": "T",
+                                                    "required": true
+                                                  }
+                                                },
+                                                {
+                                                  "key": "disabled",
+                                                  "value": {
+                                                    "name": "boolean",
+                                                    "required": false
+                                                  }
+                                                },
+                                                {
+                                                  "key": "customComponent",
+                                                  "value": {
+                                                    "name": "ReactReactElement",
+                                                    "raw": "React.ReactElement",
+                                                    "required": false
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "required": true
+                                          }
+                                        ],
+                                        "raw": "Array<SelectItem<T>>"
+                                      },
+                                      "name": "value"
+                                    }
+                                  ],
+                                  "return": {
+                                    "name": "void"
+                                  }
+                                },
+                                "required": true
+                              },
+                              "description": "De/Select all rows callback"
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   }
                 ]
               }
@@ -13438,7 +16016,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13599,7 +16195,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13620,7 +16234,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13652,7 +16284,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13685,7 +16335,25 @@
                 "raw": "Theme['palette']"
               },
               {
-                "name": "unknown"
+                "name": "intersection",
+                "raw": "TBase & Record<never, never>",
+                "elements": [
+                  {
+                    "name": "string"
+                  },
+                  {
+                    "name": "Record",
+                    "elements": [
+                      {
+                        "name": "never"
+                      },
+                      {
+                        "name": "never"
+                      }
+                    ],
+                    "raw": "Record<never, never>"
+                  }
+                ]
               }
             ]
           },
@@ -13953,7 +16621,22 @@
                         "raw": "CSSProperties[K]"
                       },
                       {
-                        "name": "unknown"
+                        "name": "signature",
+                        "type": "function",
+                        "raw": "() => NonNullable<CSSProperties[K]>",
+                        "signature": {
+                          "arguments": [],
+                          "return": {
+                            "name": "NonNullable",
+                            "elements": [
+                              {
+                                "name": "CSSProperties[K]",
+                                "raw": "CSSProperties[K]"
+                              }
+                            ],
+                            "raw": "NonNullable<CSSProperties[K]>"
+                          }
+                        }
                       }
                     ]
                   }
@@ -13985,7 +16668,22 @@
                         "raw": "CSSProperties[K]"
                       },
                       {
-                        "name": "unknown"
+                        "name": "signature",
+                        "type": "function",
+                        "raw": "() => NonNullable<CSSProperties[K]>",
+                        "signature": {
+                          "arguments": [],
+                          "return": {
+                            "name": "NonNullable",
+                            "elements": [
+                              {
+                                "name": "CSSProperties[K]",
+                                "raw": "CSSProperties[K]"
+                              }
+                            ],
+                            "raw": "NonNullable<CSSProperties[K]>"
+                          }
+                        }
                       }
                     ]
                   }
@@ -14017,7 +16715,22 @@
                         "raw": "CSSProperties[K]"
                       },
                       {
-                        "name": "unknown"
+                        "name": "signature",
+                        "type": "function",
+                        "raw": "() => NonNullable<CSSProperties[K]>",
+                        "signature": {
+                          "arguments": [],
+                          "return": {
+                            "name": "NonNullable",
+                            "elements": [
+                              {
+                                "name": "CSSProperties[K]",
+                                "raw": "CSSProperties[K]"
+                              }
+                            ],
+                            "raw": "NonNullable<CSSProperties[K]>"
+                          }
+                        }
                       }
                     ]
                   }
