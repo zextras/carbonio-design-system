@@ -99,7 +99,7 @@ pipeline {
                         echo "NodeJS Major Version: $nodeVersion"
                     }
                 }
-                container('nodejs-' + nodeVersion) {
+                container('pnpm-' + nodeVersion) {
                     script {
                         sh 'corepack enable'
                     }
@@ -108,7 +108,7 @@ pipeline {
         }
         stage('Install dependencies') {
             steps {
-                container('nodejs-' + nodeVersion) {
+                container('pnpm-' + nodeVersion) {
                     script {
                         sh 'pnpm install --frozen-lockfile'
                     }
@@ -152,7 +152,7 @@ pipeline {
             parallel {
                 stage('Linting') {
                     steps {
-                        container('nodejs-' + nodeVersion) {
+                        container('pnpm-' + nodeVersion) {
                             executeNpmLogin()
                             sh 'pnpm run lint'
                         }
@@ -160,7 +160,7 @@ pipeline {
                 }
                 stage('TypeCheck') {
                     steps {
-                        container('nodejs-' + nodeVersion) {
+                        container('pnpm-' + nodeVersion) {
                             executeNpmLogin()
                             sh 'pnpm run type-check'
                         }
@@ -168,7 +168,7 @@ pipeline {
                 }
                 stage('Unit Tests') {
                     steps {
-                        container('nodejs-' + nodeVersion) {
+                        container('pnpm-' + nodeVersion) {
                             executeNpmLogin()
                             sh 'pnpm run test:ci'
                         }
@@ -204,7 +204,7 @@ pipeline {
                 }
             }
             steps {
-                container('nodejs-' + nodeVersion) {
+                container('pnpm-' + nodeVersion) {
                     script {
                         sh 'pnpm add -D sonarqube-scanner'
                     }
@@ -224,7 +224,7 @@ pipeline {
                         }
                     }
                     steps {
-                        container('nodejs-' + nodeVersion) {
+                        container('pnpm-' + nodeVersion) {
                             script {
                                 executeNpmLogin()
                                 sh 'pnpm run build'
@@ -244,7 +244,7 @@ pipeline {
                         }
                     }
                     steps {
-                        container('nodejs-' + nodeVersion) {
+                        container('pnpm-' + nodeVersion) {
                             script {
                                 executeNpmLogin()
                                 sh 'pnpm run build:docs'
@@ -263,7 +263,7 @@ pipeline {
                 }
             }
             steps {
-                container('nodejs-' + nodeVersion) {
+                container('pnpm-' + nodeVersion) {
                     script {
                         withCredentials([usernamePassword(credentialsId: 'npm-zextras-bot-auth-token', usernameVariable: 'AUTH_USERNAME', passwordVariable: 'NPM_TOKEN')]) {
                             withCredentials([usernamePassword(credentialsId: 'jenkins-integration-with-github-account', usernameVariable: 'GH_USERNAME', passwordVariable: 'GH_TOKEN')]) {
@@ -287,7 +287,7 @@ pipeline {
             }
             steps {
                 script {
-                    container('nodejs-' + nodeVersion) {
+                    container('pnpm-' + nodeVersion) {
                         sh 'apt update && apt install -y openssh-client'
                         def outDir = isDeployDocPlaygroundEnabled == true ? "playground" : "release"
                         doc.rm file: "iris/zapp-ui/${outDir}/storybook-static"
