@@ -169,8 +169,8 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(vitest@4.1.12)
       '@zextras/carbonio-ui-configs':
-        specifier: 3.0.31
-        version: 3.0.31(@testing-library/dom@10.4.2)(jest@29.7.0(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.32)(@types/node@24.19.5)(typescript@5.9.3)))(typescript@5.9.3)
+        specifier: 3.0.35
+        version: 3.0.35(@testing-library/dom@10.4.2)(jest@29.7.0(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.32)(@types/node@24.19.5)(typescript@5.9.3)))(typescript@5.9.3)
       babel-loader:
         specifier: 10.1.1
         version: 10.1.1(@babel/core@7.29.21)(webpack@5.114.1(@swc/core@1.16.32)(esbuild@0.25.12)(postcss@8.5.35))
@@ -3111,8 +3111,8 @@ packages:
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
 
-  '@zextras/carbonio-ui-configs@3.0.31':
-    resolution: {integrity: sha512-PbNOhxk+rcBXZXT8M7+FgGDrZlXbxfvxt0/2mNAdlGrXitHyM9tHBdTY8EorOGYdoT8w8PKsxeVILSFL+em7gw==}
+  '@zextras/carbonio-ui-configs@3.0.35':
+    resolution: {integrity: sha512-y4RmuMKmTrMjkOMJbwkrCzDeDfi06HV8Wa8gZtzG2x+S7IWQeTmf/J5sqfM7qKaQWFJetX3mr2QwyF0zBjIXRw==}
     peerDependencies:
       typescript: '>=5.4.0 <6.1.0'
 
@@ -11262,7 +11262,7 @@ snapshots:
 
   '@xtuc/long@4.2.2': {}
 
-  '@zextras/carbonio-ui-configs@3.0.31(@testing-library/dom@10.4.2)(jest@29.7.0(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.32)(@types/node@24.19.5)(typescript@5.9.3)))(typescript@5.9.3)':
+  '@zextras/carbonio-ui-configs@3.0.35(@testing-library/dom@10.4.2)(jest@29.7.0(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.32)(@types/node@24.19.5)(typescript@5.9.3)))(typescript@5.9.3)':
     dependencies:
       '@typescript-eslint/eslint-plugin': 8.70.0(@typescript-eslint/parser@8.70.0(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(typescript@5.9.3)
       '@typescript-eslint/parser': 8.70.0(eslint@8.57.1)(typescript@5.9.3)
