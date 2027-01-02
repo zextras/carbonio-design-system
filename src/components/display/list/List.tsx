@@ -21,7 +21,10 @@ const ExternalContainer = styled(Container)`
 	display: block;
 `;
 
+// Block layout instead of the column flex of Container: WebKit lays out nested column flex containers
+// with a percentage height in exponential time, which makes long lists slow in Safari.
 const StyledList = styled(Container)`
+	display: block;
 	overflow-y: auto;
 	overflow-y: overlay;
 
@@ -52,7 +55,11 @@ interface ListProps extends ContainerProps {
 	activeBackground?: keyof Theme['palette'];
 	/** Disable keyboard shortcuts */
 	keyboardShortcutsIsDisabled?: boolean;
-	/** List items */
+	/**
+	 * List items.
+	 * They are laid out as blocks, one below the other: flex item properties have no effect on them,
+	 * vertical margins of adjacent items collapse and a percentage height is resolved against the list.
+	 */
 	children: React.ReactElement<ListItemProps>[];
 }
 

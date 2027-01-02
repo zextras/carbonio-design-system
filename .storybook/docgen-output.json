@@ -10405,7 +10405,7 @@
             ],
             "raw": "React.ReactElement<ListItemProps>[]"
           },
-          "description": "List items"
+          "description": "List items.\nThey are laid out as blocks, one below the other: flex item properties have no effect on them,\nvertical margins of adjacent items collapse and a percentage height is resolved against the list."
         },
         "intersectionObserverInitOptions": {
           "required": false,

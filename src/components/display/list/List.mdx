@@ -12,6 +12,21 @@ The props **background**, **activeBackground** and **selectedBackground** are av
 with their default, but be aware that they are just passed to the children.
 In other words, they represent a short way to define the background on the ListItems.
 
+## Layout of the items
+
+The items are direct children of a block container, so they are stacked one below the other without
+being flex items:
+
+- a percentage height on a direct child is resolved against the height of the list. A `Container`
+  has `height="100%"` by default, so a `Container` used as an item that is not a `ListItem` (a loader,
+  a "load more" button) must set `height="fit"`, otherwise it is as tall as the whole list.
+  Inside a `ListItem` a percentage height is not resolved, because the item has no height of its own.
+- vertical margins of adjacent items collapse into the larger one instead of being added together.
+  The `ListItem` has no padding and no border, so this is true also for the top margin of its first
+  child and for the bottom margin of its last child. Set the margin on one side only, or use a padding.
+- flex item properties set on a direct child (`flex-grow`, `flex-shrink`, `align-self`, `order`)
+  have no effect.
+
 <Primary />
 
 <Controls />
